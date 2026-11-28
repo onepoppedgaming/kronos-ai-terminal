@@ -1,22 +1,31 @@
-# Kronos Forecast
+# ⚡ Kronos AI Terminal
 
-En egen handelsplattform i stil med TradingView/FX Replay som kör helt gratis på din egen dator:
+**See the next candle before it prints.**
 
-- Chart för XAUUSD (guld), NQ (Nasdaq 100), ES (S&P 500) och fler marknader, med priser från Yahoo Finance och Binance
-- AI-prognoser och backtest med [Kronos](https://github.com/shiyu-coder/Kronos) (öppen källkod, MIT)
-- Ritverktyg, indikatorer, bevakningslista och ekonomiska nyheter från Forex Factory
-- Demokonto med futureskontrakt, replay och en AI som kan handla på demokontot
+A free, TradingView-style trading terminal with AI price forecasts from [Kronos](https://github.com/shiyu-coder/Kronos) – running 100% on your own PC. No subscriptions, no API keys.
 
-## Kom igång (Windows)
+## 🔮 What it does
 
-1. Installera Python 3.11–3.13 från python.org och kryssa i "Add python.exe to PATH".
-2. Ladda ned repot (Code → Download ZIP) och packa upp det.
-3. Dubbelklicka på `start.bat`. Första gången laddas Kronos och alla paket ned (5–15 minuter).
-4. Öppna http://localhost:8000.
+- **AI forecasts** – Kronos draws 10–100 possible futures straight onto the chart
+- **Real charts** – Gold (XAUUSD), Nasdaq (NQ), S&P 500 (ES), forex, stocks and crypto via Yahoo Finance & Binance
+- **Backtests that don't lie** – hit rate in %, an A–F grade and a head-to-head against pure randomness
+- **Pro drawing tools** – trendlines, Fibonacci, channels, long/short positions, indicators (EMA, RSI, MACD, sessions, supply & demand)
+- **Economic news** – Forex Factory events marked red/orange/yellow right on the chart
+- **Demo account + Replay** – trade futures (NQ, MNQ, ES, MES, GC, MGC) live or replay history like FX Replay
+- **Let the AI trade** – it can run your demo account on its own, live or in replay
+- **Works on your phone** – open it on the same Wi-Fi
 
-Mobil på samma wifi: starta med `start-mobil.bat`. Testläge utan modell: `start-testlage.bat`.
-Mer information finns i `LAS-MIG.txt`.
+## 🚀 Quick start (Windows)
 
-## Obs
+1. Install Python 3.11–3.13 from python.org (tick "Add python.exe to PATH").
+2. **Code → Download ZIP** and unzip it.
+3. Double-click `start.bat` – the first run downloads Kronos and all packages (5–15 min).
+4. Open **http://localhost:8000**
 
-Lär- och hobbyprojekt, ingen finansiell rådgivning. Ingen modell kan garantera vinster.
+📱 Phone on the same Wi-Fi: `start-mobil.bat` · 🧪 Demo without the model: `start-testlage.bat` · 🌙 Overnight backtests: `nattkorning.bat`
+
+More details (in Swedish) in `LAS-MIG.txt`.
+
+## ⚠️ Disclaimer
+
+A learning and hobby project – not financial advice. No model can guarantee profits.
