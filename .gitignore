@@ -1,0 +1,9 @@
+# Egna filer som aldrig ska laddas upp
+.venv/
+Kronos/
+resultat/
+news_cache.json
+fill_cache.json
+__pycache__/
+*.zip
+.env
