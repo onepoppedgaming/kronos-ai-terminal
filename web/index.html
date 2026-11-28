@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#131722">
+<title>Kronos Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- toppmeny -->
+  <header class="top">
+    <div class="logo" title="Kronos Forecast"><svg viewBox="0 0 28 28" width="24" height="24"><rect x="5" y="9" width="4" height="10" fill="#ef5350"/><rect x="12" y="6" width="4" height="12" fill="#26a69a"/><path d="M18 14l7-6M18 14l7 0M18 14l7 6" stroke="#2ee6c5" stroke-width="2"/><circle cx="18" cy="14" r="2.5" fill="#bffff2"/></svg></div>
+    <div class="sym" id="symBtn" role="button" tabindex="0" title="Byt marknad"><b id="symName">NQ</b><span id="symChg" class="chg">–</span><span class="caret">▾</span></div>
+    <div class="tfs" id="tfs"></div>
+    <div class="sep"></div>
+    <div class="dd" id="typeDd"></div>
+    <div class="dd" id="indDd"></div>
+    <div class="sep"></div>
+    <button class="tbtn accent" id="btnForecast" title="Kör Kronos-prognos (P)"><span class="ico">✦</span><span class="lbl">Prognos</span></button>
+    <button class="tbtn" id="btnReplay" title="Replay – spela upp historiken (R)"><span class="ico">⏪</span><span class="lbl">Replay</span></button>
+    <button class="tbtn" id="btnUndo" title="Ångra (Ctrl+Z)">↶</button>
+    <button class="tbtn" id="btnRedo" title="Gör om (Ctrl+Y)">↷</button>
+    <div class="grow"></div>
+    <div class="acct" id="acctMini" title="Demokonto"><span id="acctMode">Live</span><b id="acctEq">$50,000</b><span id="acctPnl" class="chg"></span></div>
+    <button class="tbtn" id="btnFull" title="Helskärm">⛶</button>
+  </header>
+
+  <div class="main">
+    <!-- ritverktyg -->
+    <nav class="tools" id="tools"></nav>
+
+    <section class="center">
+      <div class="chartwrap" id="chartwrap">
+        <div id="chart" class="chart"></div>
+        <div class="legend" id="legend">
+          <div class="l1"><button class="lgeye" id="lgEye" title="Välj vilken text som visas i charten">👁</button><b id="lgSym">NQ</b><span id="lgTf">· 1h ·</span><span id="lgSrc">Yahoo</span><span class="ohlc" id="lgOhlc"></span></div>
+          <div class="l2" id="ticker"></div>
+          <div class="l3" id="lgFc"></div>
+          <div class="l4" id="lgInd"></div>
+        </div>
+        <div class="favbar" id="favbar"></div>
+        <div class="seltool" id="selTool" hidden></div>
+        <div class="badge" id="badge" hidden></div>
+        <div class="tip" id="tip"></div>
+        <button class="gotoend" id="goEnd" title="Till senaste candle">⟩⟩</button>
+        <div class="alert" id="alert" hidden><b id="alertT"></b><span id="alertM"></span><button id="alertX">✕</button></div>
+      </div>
+      <div class="replaybar" id="replayBar" hidden>
+        <span class="rb-t">REPLAY</span>
+        <button id="rbStart" title="Välj startpunkt genom att klicka på charten">⌖ Välj start</button>
+        <input type="date" id="rbDate" title="Startdatum">
+        <button id="rbRandom" title="Slumpa en startpunkt">🎲</button>
+        <button id="rbBack" title="Ett steg bakåt">⏮</button>
+        <button id="rbPlay" class="pri" title="Spela/pausa (mellanslag)">▶</button>
+        <button id="rbStep" title="Ett steg framåt (→)">⏭</button>
+        <select id="rbSpeed" title="Hastighet"><option value="1000">1×</option><option value="500">2×</option><option value="250" selected>4×</option><option value="100">10×</option><option value="40">25×</option></select>
+        <span class="rb-info" id="rbInfo"></span>
+        <button id="rbExit" class="danger">Avsluta replay</button>
+      </div>
+      <div class="bottom" id="bottom">
+        <div class="rsz-y" id="rszB" title="Dra för att ändra höjd (dubbelklick = standard)"></div>
+        <div class="btabs">
+          <button data-bt="pos" class="on">Positioner <span id="cntPos"></span></button>
+          <button data-bt="ord">Order <span id="cntOrd"></span></button>
+          <button data-bt="hist">Historik</button>
+          <button data-bt="stat">Statistik</button>
+          <div class="grow"></div>
+          <span class="bsum" id="bSum"></span>
+          <button id="bToggle" class="bclose" title="Stäng/öppna handelspanelen">▾ Stäng</button>
+        </div>
+        <div class="bbody" id="bBody"></div>
+      </div>
+    </section>
+
+    <!-- sidopanel -->
+    <aside class="side" id="side">
+      <div class="rsz-x" id="rszS" title="Dra för att ändra bredd (dubbelklick = standard)"></div>
+      <div class="phead"><b id="pTitle">Bevakningslista</b><button id="pClose" title="Stäng panelen">✕</button></div>
+      <div class="pbody" id="pBody"></div>
+    </aside>
+    <nav class="rail" id="rail">
+      <button data-p="watch" title="Bevakningslista">☰<span>Lista</span></button>
+      <button data-p="ai" title="Kronos AI">✦<span>AI</span></button>
+      <button data-p="bt" title="Backtest">⟲<span>Backtest</span></button>
+      <button data-p="news" title="Nyheter">🗞<span>Nyheter</span><i id="newsDot" hidden></i></button>
+      <button data-p="demo" title="Demokonto">$<span>Demo</span></button>
+      <button data-p="set" title="Inställningar">⚙<span>Inställn.</span></button>
+    </nav>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div class="menu" id="menu" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script src="chart.js"></script>
+<script src="draw.js"></script>
+<script src="trade.js"></script>
+<script src="ind.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

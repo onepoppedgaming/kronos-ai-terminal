@@ -1,0 +1,114 @@
+KRONOS FORECAST 3.8
+===================
+
+Vad det ar
+  En egen handelsplattform i stil med TradingView och FX Replay:
+  - Riktig chart for XAUUSD (guld), NQ (Nasdaq 100) och ES (S&P 500).
+    Dra for att blaeddra i tiden, scrollhjul for att zooma, hela historiken
+    fran Yahoo (ca 2 ar pa 1h/4h, 60 dagar pa 5m-30m, decennier pa D och W).
+  - Pris och tid visas pa axlarna dar du har musen, som i TradingView.
+  - Ritverktyg: trendlinje, straale, horisontell/vertikal linje, kanal,
+    Fibonacci, rektangel, ellips, triangel, pensel, text, pilar, lang/kort
+    position, matverktyg. Stjarnmarker dina favoriter (hogerklick eller
+    den lilla pilen under verktyget). Magnet, las, dolj, angra/gor om.
+  - Kronos AI: prognos med 10-100 vagar, 256-2048 candles historik.
+  - Backtest: 10, 20 ... 100, 150 eller 200 st, med traeffsakerhet i %,
+    betyg A-F, jamforelse mot slumpen och total tid.
+  - Ekonomiska nyheter (Forex Factory): rod/orange/gul i charten + panel.
+  - Demokonto 25k / 50k / 100k / egen storlek med futureskontrakt
+    (NQ, MNQ, ES, MES, GC, MGC), stop loss, take profit, statistik och
+    kapitalkurva. Live-konto och Replay-konto (spela upp historiken).
+  - AI kan handla sjalv pa demokontot, bade live och i replay.
+
+Nytt i 3.8
+  - Nytt installningsfonster for charten (som TradingView): flikar for
+    candles och data, statusrad, skalor, utseende, handel och favoriter.
+    Kropp/kanter/vekar med egen upp- och nerfarg, overtoning i bakgrunden,
+    rutnat var for sig, harkorsets stil, vattenmarke, decimaler.
+  - Alla farger kan goras genomskinliga (reglage 0-100 %) och valjas ur
+    en palett eller som egen farg.
+  - Favoriter: spara dina farginstallningar med namn och byt snabbt
+    (Installningar -> ••• eller hogerklick -> Fargfavoriter).
+  - Ritverktyg: "Pil med flera led" och "Linje med flera led" (klicka for
+    varje led, avsluta med dubbelklick/Enter). Skriv text pa alla
+    ritningar (dubbelklicka eller T+ Text). Kugghjulet pa en markerad
+    ritning: farg, genomskinlighet, linje, fyllning, text och koordinater.
+  - Favoritraden med ritverktyg: dra i ⋮⋮ for att flytta raden, dra en
+    ikon for att byta plats, hogerklicka for fler val. Stjarnorna star
+    nu i en rak kolumn.
+  - Riktiga loggor i bevakningslistan (foretag, krypto, flaggor for
+    valutor och index, ikoner for guld och silver). Bokstaver visas om
+    en logga inte gar att hamta.
+
+Nytt i 3.7
+  - Pa mobilen: hall fingret still pa charten i ca 1 sekund for att
+    oppna menyn (samma som hogerklick pa datorn).
+  - Fixat: "Kopiera pris" kunde ge ett fel om webblasaren nekade urklipp.
+
+Nytt i 3.6
+  - Hogerklicka i charten (langt tryck pa mobilen): meny som i TradingView (kopiera pris,
+    horisontell linje, kop/salj-order vid priset, prognos, replay harifran,
+    charttyp, tidsram, tidszon, indikatorer, text, visa) och
+    "Installningar for charten" med alla farger och tidszon.
+  - Tidszoner: datorns tid, UTC, Stockholm, London, New York, Chicago,
+    Tokyo, Sydney m.fl.
+  - Dra i kanten ovanfor handelspanelen och till vanster om sidopanelen
+    for att andra storleken (dubbelklick = standard). Storre Stang-knapp.
+  - Fixat: play-knappen i replay blev helt vit nar accentfargen var vit.
+  - Fixat: fel i charten nar etiketterna for positioner var avstangda.
+
+Nytt i 3.5
+  - AI:ns stop loss ar aldrig storre an take profit. Risk/reward valjs
+    automatiskt mellan 1:1 och 1:5 beroende pa lage (Demo -> AI handlar
+    at dig -> Risk/reward), eller satt ett fast forhallande.
+  - Oga-knappen langst upp till vanster i charten: bocka i/ur vilken
+    text som ska synas (symbol, tidsram, kalla, OHLC, forandring,
+    XAUUSD/NQ/ES-rutorna, Kronos-raden, indikatornamn, etiketter).
+  - Fixat: prognosknappen kunde ge felet "fcOverlay.start".
+
+Nytt i 3.4
+  - Bevakningslista som i TradingView (Metaller, Trading, Forex, Aktier,
+    Krypto, Marknader). Kolumner: bocka i/ur Senast, Forandring, %,
+    High, Low och Volym under "Kolumner". Hogerklicka en rad for att
+    flytta eller ta bort den, dubbelklicka en sektion for att byta namn.
+  - Sok bland alla aktier, index, valutor och ravaror pa Yahoo och alla
+    kryptopar pa Binance (knappen "+ Lagg till symbol" eller symbolnamnet
+    uppe till vanster). TradingViews egna data gar inte att hamta gratis.
+  - Guldet fortsatter fram till nu aven nar terminen stanger tidigt
+    (t.ex. Black Friday): de sista candlesen fylls fran Binance och visas
+    lite blekare. XAUUSDT i listan ar spotguld fran Binance.
+  - Indikatorer med egna installningar (Indikatorer -> Installningar,
+    eller kugghjulet bredvid namnet uppe till vanster i charten):
+    sessioner med egna tider, farger och bock per session, EMA/SMA,
+    RSI, MACD, Liquidity Channels och Supply & Demand.
+
+UPPDATERA fran aldre version (inget laddas ned pa nytt)
+  1. Packa upp nya zip-filen var som helst.
+  2. Dubbelklicka pa uppdatera.bat i den nya mappen.
+  3. Starta med genvagen "Kronos Forecast" pa skrivbordet.
+  4. Radera den nya uppackade mappen och zip-filen efterat.
+
+Pa mobilen
+  Starta med start-mobil.bat pa datorn. Adressen visas i det svarta
+  fonstret och under Installningar i appen (t.ex. http://192.168.x.x:8000).
+  Oppna den i telefonens webblasare pa samma wifi. Forsta gangen fragar
+  Windows om brandvaggen - valj Tillat.
+
+Kortkommandon
+  Scrollhjul = zooma, dra = blaeddra, dra pa prisaxeln = skala,
+  dubbelklick pa prisaxeln = auto, dubbelklick pa tidsaxeln = till nu,
+  P = prognos, R = replay, mellanslag/pil hoger = replay spela/steg,
+  Alt+T trendlinje, Alt+H horisontell, Alt+J straale, Alt+V vertikal,
+  Alt+F fib, Alt+Shift+R rektangel, Delete = ta bort, Ctrl+Z/Ctrl+Y.
+
+Bra att veta
+  - Priserna kommer fran Yahoo Finance och ar terminskontrakt (GC, NQ, ES).
+    De kan vara 10-15 min forsenade. Guld (GC) ligger oftast nagra dollar
+    over spotpriset hos t.ex. OANDA.
+  - Saknar Yahoo candles mandag-fredag 00-23 svensk tid (t.ex. amerikanska
+    helgdagar) fylls de fran Binance (XAUUSDT/PAXG, QQQUSDT, SPYUSDT),
+    omraknat till terminens prisniva. Ifyllda candles visas lite blekare.
+  - Orimligt langa vekar fran Yahoos kontraktsrullning kortas automatiskt.
+  - Filer som ar dina (ror dem inte): Kronos\  .venv\  resultat\  news_cache.json
+  - Ingen modell kan garantera vinster. Detta ar ett lar- och hobbyprojekt,
+    ingen finansiell radgivning. Kronos: github.com/shiyu-coder/Kronos (MIT).
